@@ -59,7 +59,7 @@ export default function DashboardPage() {
         <div className={styles.emptyState}>
           <p className={styles.emptyTitle}>No projects yet</p>
           <p className={styles.emptyText}>
-            Create your first project to start generating AI marketing content.
+            Create your first project to connect ad accounts and see their stats.
           </p>
           <a href="/dashboard/projects/new" className={styles.newBtn}>
             + New Project

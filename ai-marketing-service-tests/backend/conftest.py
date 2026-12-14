@@ -233,10 +233,6 @@ def auth_headers(test_user_id: str, test_team_id: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Anthropic mock (prevents real API calls in unit/integration tests)
-# ---------------------------------------------------------------------------
-
-# ---------------------------------------------------------------------------
 # External ad-platform API mocks (respx)
 #
 # Each fixture yields a respx router scoped to one platform's hosts. Routes
@@ -279,22 +275,3 @@ def mock_reddit_api():
     (www.reddit.com) - routes must use absolute URLs."""
     with respx.mock(assert_all_called=False) as router:
         yield router
-
-
-@pytest.fixture
-def mock_anthropic(monkeypatch):
-    """
-    Replace anthropic.Anthropic with a lightweight stub that returns a
-    canned text response. Tests that need specific output should override
-    mock_anthropic.return_value directly.
-    """
-    import unittest.mock as mock
-
-    stub = mock.MagicMock()
-    stub.messages.create.return_value = mock.MagicMock(
-        content=[mock.MagicMock(text="[MOCK ANTHROPIC RESPONSE]")],
-        usage=mock.MagicMock(input_tokens=10, output_tokens=20),
-        stop_reason="end_turn",
-    )
-    monkeypatch.setattr("anthropic.Anthropic", lambda **_: stub)
-    return stub

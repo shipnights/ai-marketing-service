@@ -90,8 +90,8 @@ def test_empty_rate_limit_disables_limiter(app_client):
 
 @pytest.mark.xfail(strict=True, reason=(
     "DEFECT: the limiter keys on request.client.host (slowapi get_remote_address) "
-    "and nothing honours X-Forwarded-For (no ProxyHeadersMiddleware; the "
-    "Dockerfile runs uvicorn without --forwarded-allow-ips). Behind a load "
+    "and nothing honours X-Forwarded-For (no ProxyHeadersMiddleware; uvicorn "
+    "is started without --forwarded-allow-ips). Behind a load "
     "balancer every user therefore shares ONE bucket: one heavy user rate-limits "
     "everyone."))
 def test_distinct_clients_behind_proxy_have_separate_buckets():

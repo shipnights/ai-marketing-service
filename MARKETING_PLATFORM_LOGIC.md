@@ -3,6 +3,11 @@
 **Priority:** Internal team use first → then public-facing app
 **Stack Recommendation:** Next.js (frontend) · Node.js/Python (backend) · PostgreSQL (DB) · Anthropic Claude API · media-generation provider (not chosen yet) · Meta/TikTok APIs (publishing)
 
+> **Out of scope (2026-12-14):** this is the original plan. Its AI features (audience analysis,
+> idea, post and caption generation with the Claude API, AI schedules and insights, image and
+> video generation) are no longer part of this repository, which has no LLM or AI-model
+> features. Docker Compose is not used either. See [ROADMAP.md](ROADMAP.md) for the current plan.
+
 > **⚠️ As-built note (2026-06-22):** the implemented backend is **FastAPI + DynamoDB**
 > (single-table design), **not** Postgres/Prisma. Treat the Postgres references below as
 > the original proposal; the live code uses DynamoDB. See `app/scripts/create_tables.py`.

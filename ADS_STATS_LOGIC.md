@@ -220,9 +220,9 @@ POST /ads/sync?platform=&lookback_days=            pull fresh insights
 - [ ] Flip `supports_management` on; add create/pause/resume + budget edit to each connector
 - [ ] Guardrails: spend caps, approval workflow, dry-run, audit log of every mutation
 - [ ] "Boost this post" → create an ad from an approved organic post (ties into the content engine)
-- [ ] AI budget recommendations (shift spend toward best ROAS campaigns)
+- [ ] ~~AI budget recommendations (shift spend toward best ROAS campaigns)~~ *(out of scope: no AI features)*
 
-### Phase E — AI ads intelligence *(~2 weeks)*
+### Phase E — AI ads intelligence *(out of scope: this repository has no LLM or AI-model features)*
 - [ ] Claude weekly ad report: what's working, what to cut, next actions
 - [ ] AI ad copy + creative variants per platform (reuse media-gen pipeline)
 - [ ] Predicted performance before launch; auto A/B of ad creatives

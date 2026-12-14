@@ -4,6 +4,10 @@
 
 > **In this copy:** only the backend tests (`backend/`) are included. The frontend, Playwright and Jest
 > parts described below are not part of this bundle.
+>
+> **Out of scope (2026-12-14):** the app has no LLM or AI-model features. Everything below that
+> involves the Claude API (Claude fixtures, the `USE_REAL_CLAUDE` behaviour tests, the AI workflow
+> end-to-end test) is the original plan only.
 
 ---
 

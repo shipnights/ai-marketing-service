@@ -71,9 +71,6 @@ MEDIA_LOCAL_PATH = os.getenv("MEDIA_LOCAL_PATH", "./uploads").strip()
 MEDIA_BASE_URL = os.getenv("MEDIA_BASE_URL", "http://localhost:8000/uploads").strip()
 AWS_S3_BUCKET = os.getenv("AWS_S3_BUCKET", "").strip()
 
-# ── AI ────────────────────────────────────────────────────────────────────────
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "").strip()
-
 # ── Social Publishing ─────────────────────────────────────────────────────────
 META_APP_ID = os.getenv("META_APP_ID", "").strip()
 META_APP_SECRET = os.getenv("META_APP_SECRET", "").strip()

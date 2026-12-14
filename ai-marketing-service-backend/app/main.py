@@ -17,7 +17,6 @@ configure_logging()
 from app import __version__
 from app.api.v1 import router as api_v1_router
 from app.config import (
-    ANTHROPIC_API_KEY,
     CORS_ORIGINS,
     DEBUG,
     DISABLE_DOCS,
@@ -45,9 +44,6 @@ async def lifespan(app: FastAPI):
             logger.error("JWT_SECRET is not set — authentication will not work in production")
         elif len(JWT_SECRET) < _MIN_JWT_SECRET_LEN:
             logger.warning("JWT_SECRET should be at least %d characters", _MIN_JWT_SECRET_LEN)
-
-    if IS_PRODUCTION and not ANTHROPIC_API_KEY:
-        logger.warning("ANTHROPIC_API_KEY is not set — AI features will be unavailable")
 
     if ENABLE_DEV_AUTH_HEADER and IS_PRODUCTION:
         logger.error("ENABLE_DEV_AUTH_HEADER is set in production — this is a security risk!")

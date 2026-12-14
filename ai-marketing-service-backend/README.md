@@ -1,12 +1,17 @@
 # AI Marketing Service — Backend API
 
-**Stack:** Python 3.12 · FastAPI · Uvicorn · DynamoDB (Local → AWS) · boto3 · PyJWT · Argon2 · Anthropic Claude API · structlog · slowapi
+**Stack:** Python 3.12 · FastAPI · Uvicorn · DynamoDB (moto server locally → AWS) · boto3 · PyJWT · Argon2 · structlog · slowapi
 
 ---
 
 ## Overview
 
-REST API server for the AI Marketing Service platform. Handles all business logic, AI orchestration via Claude API, background job processing (media generation, auto-publishing via `FastAPI.BackgroundTasks`), and integrations with Meta Graph API and TikTok for Developers. The image and video generation provider has not been chosen yet.
+REST API server for the AI Marketing Service platform. Handles all business logic, background job processing (auto-publishing via `FastAPI.BackgroundTasks`), ad-platform connectors, and integrations with Meta Graph API and TikTok for Developers.
+
+> **Out of scope (2026-12-14):** this backend has no LLM or AI-model features and no Docker
+> setup. The checklist phases below that call the Claude API or generate images and video
+> (audience analysis, ideas, posts, schedule recommendations, AI insights) are the original plan
+> only. Locally, a moto server stands in for DynamoDB.
 
 > **Personal use (2026-11-19):** this is a single-owner tool. Stripe billing, plans and AI-credit
 > metering were removed, so the planned AI features below are not credit-gated. Registration still
@@ -185,15 +190,12 @@ API_KEY=
 AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=local            # any value for local DynamoDB
 AWS_SECRET_ACCESS_KEY=local        # any value for local DynamoDB
-DYNAMODB_ENDPOINT_URL=http://localhost:8001   # DynamoDB Local port
+DYNAMODB_ENDPOINT_URL=http://localhost:8001   # local moto server port
 DYNAMODB_MAIN_TABLE=ai-marketing-dev-main
 DYNAMODB_CONTENT_TABLE=ai-marketing-dev-content
 DYNAMODB_SCHEDULE_TABLE=ai-marketing-dev-schedule
 DYNAMODB_ANALYTICS_TABLE=ai-marketing-dev-analytics
 DYNAMODB_ACCOUNTS_TABLE=ai-marketing-dev-accounts
-
-# AI
-ANTHROPIC_API_KEY=sk-ant-...
 
 # File Storage
 STORAGE_DRIVER=local               # local | s3 | r2
@@ -228,17 +230,18 @@ ENABLE_DEV_AUTH_HEADER=true
 ## Quick Start
 
 ```bash
-# 1. Start DynamoDB Local
-docker run -d -p 8001:8000 amazon/dynamodb-local
+# 1. Start a local moto server as the DynamoDB stand-in (keeps data in memory)
+pip install "moto[server]"
+moto_server -p 8001
 
-# 2. Create tables (run setup script)
-python scripts/create_tables.py
-
-# 3. Install dependencies
+# 2. Install dependencies (in a second terminal)
 pip install -r requirements.txt
 
-# 4. Copy env and start server
+# 3. Copy env and create tables (again after every moto server restart)
 cp .env.example .env
+python scripts/create_tables.py
+
+# 4. Start the server
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -266,10 +269,9 @@ Every response uses this envelope:
 
 #### 0.1 Project Setup
 - [x] Initialize Python 3.12 project with `pyproject.toml`
-- [x] Create `requirements.txt` (fastapi, uvicorn, boto3, passlib[argon2], PyJWT, anthropic, httpx, slowapi, structlog, python-multipart, python-dotenv, jinja2, email-validator, tzdata)
+- [x] Create `requirements.txt` (fastapi, uvicorn, boto3, passlib[argon2], PyJWT, httpx, slowapi, structlog, python-multipart, python-dotenv, jinja2, email-validator, tzdata)
 - [x] Set up `.env.example` with all required keys documented
-- [x] Create `Dockerfile` (python:3.12-slim, multi-stage)
-- [x] Create `docker-compose.yml` with `amazon/dynamodb-local` on port 8001 and FastAPI service
+- [x] ~~Create `Dockerfile` and `docker-compose.yml` with DynamoDB Local~~ (removed 2026-12-14; a local moto server replaces DynamoDB Local)
 
 #### 0.2 App Entry Point (`app/main.py`)
 - [x] Create `FastAPI` app with `lifespan` context manager (startup/shutdown logging)
@@ -642,7 +644,6 @@ Every response uses this envelope:
 - [x] Request ID middleware (logs `X-Request-Id` on every request)
 - [ ] Structured request logging middleware (log method, path, status, latency per request)
 - [x] OpenAPI/Swagger auto-generated at `/docs` (FastAPI default, no extra work)
-- [x] `Dockerfile` for production (python:3.12-slim multi-stage)
 - [ ] Set up Sentry SDK for error tracking (`sentry-sdk[fastapi]`)
 
 ---

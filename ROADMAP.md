@@ -7,18 +7,12 @@ sub-folder READMEs, where each item has more detail. Time estimates are the ones
 not measurements.
 
 This is a personal-use tool for one owner. On 19 November 2026 I removed Stripe billing, plans and
-AI-credit metering, so nothing below is gated on credits or payments.
+credit metering, so nothing below is gated on credits or payments.
 
-## 1. Finish the organic-content loop (backend + frontend)
+## 1. Finish the core app (backend + frontend)
 
-The simplest end-to-end loop first: create a project, generate ideas, generate posts, show the
-results. Media generation and auto-publishing come after that works.
-
-- [ ] Website scraping and audience analysis with the Claude API (`POST /analysis/{project_id}/audience`)
-- [ ] Idea generation, approve/reject/regenerate (`/ideas/{project_id}/...`)
-- [ ] Post text generation and a review UI
-- [ ] Missing frontend pages: Ideas, Posts, Schedule, Analytics
-- [ ] Validate required settings on startup (fail fast on a missing `JWT_SECRET` or `ANTHROPIC_API_KEY`)
+- [ ] Missing frontend pages: Posts, Schedule, Analytics
+- [ ] Validate required settings on startup (fail fast on a missing `JWT_SECRET`)
 - [ ] `scripts/seed_dev.py` to seed a demo team, user and project
 
 ## 2. Ads: scheduled sync, alerts and attribution
@@ -32,9 +26,8 @@ From the ads plan, phases B and C.
 - [ ] Verify the four connector endpoints against live API docs (Meta conversion action types,
       Google REST field names, TikTok status enums, Reddit report rows)
 
-## 3. Media generation, scheduling and publishing
+## 3. Scheduling and publishing
 
-- [ ] Image and video generation pipeline
 - [ ] Final approval and scheduling
 - [ ] Auto-publishing engine for Meta and TikTok, with a publish log
 
@@ -51,6 +44,12 @@ The tests project keeps its own checklist (`ai-marketing-service-tests/README.md
 ## 5. Later
 
 - [ ] Ad campaign management (create, pause, budget edit) with spend caps and an audit log
-- [ ] AI ads intelligence: weekly Claude report, ad-copy variants, budget recommendations
-- [ ] Analytics and insights, extended analysis, user-uploaded content workflow
+- [ ] Analytics, extended analysis, user-uploaded content workflow
 - [ ] Mobile app
+
+## Out of scope
+
+LLM and AI-model features are not part of this repository: audience analysis, idea, post and
+caption generation, image and video generation, AI reports and AI budget recommendations.
+[MARKETING_PLATFORM_LOGIC.md](MARKETING_PLATFORM_LOGIC.md) and phase E of
+[ADS_STATS_LOGIC.md](ADS_STATS_LOGIC.md) still describe them as the original idea.

@@ -153,12 +153,13 @@ def make_social_account(**overrides) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# AI pipeline entities (shapes from MARKETING_PLATFORM_LOGIC.md section 2-5 and
-# the key layout documented in scripts/create_tables.py)
+# Content entities (record shapes from MARKETING_PLATFORM_LOGIC.md sections 2-5
+# and the key layout documented in scripts/create_tables.py; used as stored test
+# records only, nothing generates them)
 # ---------------------------------------------------------------------------
 
 def make_audience_analysis(project_id: str, **overrides) -> dict:
-    """Return an audience-analysis result dict (Claude output, section 2.1)."""
+    """Return an audience-analysis record dict (record shape, plan section 2.1)."""
     return {
         "project_id": project_id,
         "primary_audience": {

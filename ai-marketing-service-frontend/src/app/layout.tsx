@@ -13,22 +13,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Marketing Service — From zero strategy to published content",
+  title: "AI Marketing Service — ad spend and performance in one place",
   description:
-    "The only platform that takes you from zero strategy to published content in one workflow. Audience research, AI ideas, AI video generation, and auto-publishing all in one place.",
+    "A personal marketing tool: connect Google, Meta, TikTok and Reddit ad accounts and see spend and performance in one place.",
   keywords: [
-    "AI marketing",
-    "social media automation",
-    "AI content generation",
-    "Instagram scheduling",
-    "TikTok automation",
-    "AI video generation",
-    "marketing plan generator",
+    "ad analytics",
+    "marketing dashboard",
+    "ROAS",
+    "Google Ads",
+    "Meta Ads",
+    "TikTok Ads",
+    "Reddit Ads",
   ].join(", "),
   openGraph: {
-    title: "AI Marketing Service — From zero strategy to published content",
+    title: "AI Marketing Service — ad spend and performance in one place",
     description:
-      "Audience research, AI ideas, AI video, and auto-publishing — all in one workflow.",
+      "Connect your ad accounts and see spend and performance across platforms in one place.",
     type: "website",
     siteName: "AI Marketing Service",
   },
