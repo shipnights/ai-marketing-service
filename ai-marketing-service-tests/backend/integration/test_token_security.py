@@ -10,12 +10,19 @@ Covers:
   - Fix 7: regression tests for the original fail-open incident
 """
 
+import secrets
+
 import jwt as pyjwt
 import pytest
 
 from app.auth.password import hash_password
 from app.db.tables import MAIN_TABLE
 from backend.fixtures.factories import make_email_index_item, make_team, make_user
+
+
+def _new_password() -> str:
+    """A throwaway password made fresh for each test run; never a real credential."""
+    return "pw-" + secrets.token_hex(8)
 
 
 def _seed_and_login(app_client, dynamodb, *, email, password="pass123"):
@@ -194,7 +201,7 @@ class TestTokensValidAfter:
             "/api/v1/auth/reset-password",
             json={
                 "token": create_temp_token(user["user_id"], "tvs@example.com"),
-                "new_password": "newpass456",
+                "new_password": _new_password(),
             },
         )
         assert resp.status_code == 200

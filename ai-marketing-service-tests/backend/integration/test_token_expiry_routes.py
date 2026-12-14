@@ -5,6 +5,8 @@ ROUTE that consumes a token enforces expiry, plus the purpose/replay rules of
 the password-reset flow.
 """
 
+import secrets
+
 import pytest
 from freezegun import freeze_time
 
@@ -12,6 +14,11 @@ from app.auth.jwt import create_access_token, create_refresh_token, create_temp_
 from app.auth.password import hash_password
 from app.db.tables import MAIN_TABLE
 from backend.fixtures.factories import make_email_index_item, make_team, make_user
+
+
+def _new_password() -> str:
+    """A throwaway password made fresh for each test run; never a real credential."""
+    return "pw-" + secrets.token_hex(8)
 
 
 def _seed_user(dynamodb, email="life@example.com", password="password1", email_verified=True):
@@ -34,7 +41,7 @@ TEMP_TOKEN_ROUTES = [
     ("/api/v1/auth/register/step-3", lambda t: {"temp_token": t, "team_name": "T"}),
     ("/api/v1/auth/register/step-4", lambda t: {"temp_token": t}),
     ("/api/v1/auth/verify-email", lambda t: {"token": t}),
-    ("/api/v1/auth/reset-password", lambda t: {"token": t, "new_password": "newpass123"}),
+    ("/api/v1/auth/reset-password", lambda t: {"token": t, "new_password": _new_password()}),
 ]
 
 
@@ -62,7 +69,7 @@ def test_expired_reset_token_leaves_password_unchanged(app_client, dynamodb):
     user = _seed_user(dynamodb)
     with freeze_time("2020-01-01"):
         token = create_temp_token(user["user_id"], "life@example.com")
-    app_client.post("/api/v1/auth/reset-password", json={"token": token, "new_password": "hijacked1"})
+    app_client.post("/api/v1/auth/reset-password", json={"token": token, "new_password": _new_password()})
     login = app_client.post("/api/v1/auth/login", json={"email": "life@example.com", "password": "password1"})
     assert login.status_code == 200
 
@@ -151,7 +158,7 @@ def test_registration_token_cannot_reset_password(app_client, dynamodb):
     wizard_token = app_client.post("/api/v1/auth/register/step-1",
                                    json={"email": "victim@example.com", "password": "original1"}
                                    ).json()["data"]["tempToken"]
-    r = app_client.post("/api/v1/auth/reset-password", json={"token": wizard_token, "new_password": "attacker1"})
+    r = app_client.post("/api/v1/auth/reset-password", json={"token": wizard_token, "new_password": _new_password()})
     assert r.status_code == 401
 
 
@@ -162,9 +169,9 @@ def test_registration_token_cannot_reset_password(app_client, dynamodb):
 def test_reset_token_is_single_use(app_client, dynamodb):
     user = _seed_user(dynamodb)
     token = create_temp_token(user["user_id"], "life@example.com")
-    first = app_client.post("/api/v1/auth/reset-password", json={"token": token, "new_password": "firstnew1"})
+    first = app_client.post("/api/v1/auth/reset-password", json={"token": token, "new_password": _new_password()})
     assert first.status_code == 200
-    replay = app_client.post("/api/v1/auth/reset-password", json={"token": token, "new_password": "secondnew"})
+    replay = app_client.post("/api/v1/auth/reset-password", json={"token": token, "new_password": _new_password()})
     assert replay.status_code == 401
 
 

@@ -110,7 +110,7 @@ REDDIT_ADS_CLIENT_SECRET = os.getenv("REDDIT_ADS_CLIENT_SECRET", "").strip()
 REDDIT_ADS_REDIRECT_URI = os.getenv(
     "REDDIT_ADS_REDIRECT_URI", "http://localhost:8000/api/v1/integrations/reddit_ads/callback"
 ).strip()
-REDDIT_USER_AGENT = os.getenv("REDDIT_USER_AGENT", "ai-marketing-service/1.0").strip()
+REDDIT_USER_AGENT = os.getenv("REDDIT_USER_AGENT", "").strip() or "ai-marketing-service/1.0"
 
 # How many days of ad insights to pull on each sync.
 ADS_SYNC_LOOKBACK_DAYS = _parse_int("ADS_SYNC_LOOKBACK_DAYS", 30)

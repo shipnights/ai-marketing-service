@@ -1,11 +1,18 @@
 """Integration tests for all /api/v1/auth/* endpoints."""
 
+import secrets
+
 import jwt as pyjwt
 import pytest
 
 from backend.fixtures.factories import make_team, make_user, make_email_index_item
 from app.auth.password import hash_password
 from app.db.tables import MAIN_TABLE
+
+
+def _new_password() -> str:
+    """A throwaway password made fresh for each test run; never a real credential."""
+    return "pw-" + secrets.token_hex(8)
 
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
@@ -424,7 +431,7 @@ class TestResetPassword:
     def test_invalid_token_401(self, app_client):
         resp = app_client.post(
             "/api/v1/auth/reset-password",
-            json={"token": "bad.token", "new_password": "newpass123"},
+            json={"token": "bad.token", "new_password": _new_password()},
         )
         assert resp.status_code == 401
 
@@ -433,16 +440,17 @@ class TestResetPassword:
 
         user, _ = _seed_verified_user(dynamodb, email="reset@example.com", password="oldpass")
         token = create_temp_token(user["user_id"], "reset@example.com")
+        new_pw = _new_password()
 
         resp = app_client.post(
             "/api/v1/auth/reset-password",
-            json={"token": token, "new_password": "newpass456"},
+            json={"token": token, "new_password": new_pw},
         )
         assert resp.status_code == 200
 
         login_resp = app_client.post(
             "/api/v1/auth/login",
-            json={"email": "reset@example.com", "password": "newpass456"},
+            json={"email": "reset@example.com", "password": new_pw},
         )
         assert login_resp.status_code == 200
 
